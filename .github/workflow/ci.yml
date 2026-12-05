@@ -1,10 +1,9 @@
-name: Inventory ci
+name: Inventory CI Matrix
 
 on:
 push:
 branches:
-- main
-- "feature/**"
+- "**"
 
 pull_request:
 branches:
@@ -17,12 +16,26 @@ contents: read
 
 jobs:
 test:
+
+name: Node.js $ {{ matrix.node-version }}
+run-on: ubuntu-latest
 strategy:
 fail-fast: false
 matrix:
 node-version: ["22","24"]
 
-uses: ./.github/workflows/reusable-test.yml
+steps:
+-name: Checkout repository
+uses: actions/checkout@v6
 
+-name: Setup Node.js repository
+uses: actions/setup-node@v7
 with:
 node-version: ${{ matrix.node.version}}
+cache: npm
+
+-name: Install dependencies
+uses: npm ci
+
+-name: Run Tests
+uses: npm test
