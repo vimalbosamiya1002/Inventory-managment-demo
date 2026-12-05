@@ -1,0 +1,38 @@
+name: Reusable Tests
+
+on:
+workflow_call:
+inputs:
+node=version:
+required: true
+type: string
+
+permissions:
+contents: read
+
+jobs: 
+  quality:
+      runs-on ubuntu-latest
+
+      steps:
+        -uses: actions/checkout@v4
+        -uses: actions/setup-node@v7
+        with:
+
+          node-version: $ {{ inputs.node-version }}
+          cache: npm
+
+        - runs: npm ci
+
+        - runs: npm runt lint
+        - runs: npm run coverage
+
+        - uses: actions/upload-artifact@v4
+        with:
+
+        name: coverage-${{ inputs.node-version}}
+        path: coverage/
+        retention-days: 7
+
+
+
