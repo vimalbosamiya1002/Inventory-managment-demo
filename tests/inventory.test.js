@@ -9,7 +9,7 @@ describe("Inventory Management System", () => {
 
     test("adds a new product", ()=> {
         const product = inventory.addproduct(
-            "P001", "laptop" , 1000, 10
+            "P001", "Laptop" , 1000, 10
         );
         expect(product.name).toBe("Laptop");
         expect(product.quantity).toBe(10);

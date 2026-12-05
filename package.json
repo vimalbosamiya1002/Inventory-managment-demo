@@ -5,9 +5,9 @@
   "main": "index.js",
   "scripts": {
     "test": "jest",
-    "coveraget": "jest --coverage",
     "lint": "eslint src tests scripts public",
-    "build": "node scripts/build.js"
+    "build": "node scripts/build.js",
+    "coverage": "jest --coverage"
   },
   "repository": {
     "type": "git",
@@ -22,7 +22,8 @@
   },
   "homepage": "https://github.com/vimalbosamiya1002/Inventory-managment-demo#readme",
   "devDependencies": {
-    "eslint": "file:9@eslint/js@9",
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
     "globals": "^16.5.0",
     "jest": "^30.5.2"
   }
